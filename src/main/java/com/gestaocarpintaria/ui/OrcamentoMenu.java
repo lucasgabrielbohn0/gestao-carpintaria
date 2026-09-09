@@ -3,6 +3,8 @@ package com.gestaocarpintaria.ui;
 import com.gestaocarpintaria.domain.*;
 import com.gestaocarpintaria.repository.ClienteRepository;
 import com.gestaocarpintaria.repository.OrcamentoRepository;
+import com.gestaocarpintaria.service.OrcamentoService;
+import com.gestaocarpintaria.service.ServicoService;
 
 import java.util.Scanner;
 
@@ -10,11 +12,15 @@ public class OrcamentoMenu {
     private OrcamentoRepository orcamentoRepository;
     private Scanner scanner;
     private ClienteRepository clienteRepository;
+    private OrcamentoService orcamentoService;
+    private ServicoService servicoService;
 
-    public OrcamentoMenu(Scanner scanner, OrcamentoRepository orcamentoRepository, ClienteRepository clienteRepository) {
+    public OrcamentoMenu(Scanner scanner, OrcamentoRepository orcamentoRepository, ClienteRepository clienteRepository, OrcamentoService orcamentoService, ServicoService servicoService) {
         this.scanner = scanner;
         this.orcamentoRepository = orcamentoRepository;
         this.clienteRepository = clienteRepository;
+        this.orcamentoService = orcamentoService;
+        this.servicoService = servicoService;
 
     }
 
@@ -155,23 +161,24 @@ public class OrcamentoMenu {
                                     break;
 
                                 case 2:
-                                    if (orcamentoEditar.servicos.size() <= 1) {
-                                        System.out.println("Não é possivel remover o unico serviço cadastrado");
-                                    } else {
-                                        int numeroServicoRemover;
-                                        int indiceServicoRemover;
-                                        for (int i = 0; i < orcamentoEditar.servicos.size(); i++) {
-                                            System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.servicos.get(i).nome);
-                                        }
-                                        numeroServicoRemover = scanner.nextInt();
-                                        scanner.nextLine();
+                                    int numeroServicoRemover;
 
-                                        if (numeroServicoRemover > orcamentoEditar.servicos.size() || numeroServicoRemover <= 0) {
-                                            System.out.println("Numero invalido");
-                                        } else {
-                                            indiceServicoRemover = numeroServicoRemover - 1;
-                                            orcamentoEditar.servicos.remove(indiceServicoRemover);
+                                    for (int i = 0; i < orcamentoEditar.servicos.size(); i++) {
+                                        System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.servicos.get(i).nome);
+                                    }
+                                    numeroServicoRemover = scanner.nextInt();
+                                    scanner.nextLine();
+
+                                    if (numeroServicoRemover > orcamentoEditar.servicos.size() || numeroServicoRemover <= 0) {
+                                        System.out.println("Numero invalido");
+                                    } else {
+                                        int indiceServicoRemover;
+                                        indiceServicoRemover = numeroServicoRemover - 1;
+                                        boolean remover = orcamentoService.removerServico(orcamentoEditar, indiceServicoRemover);
+                                        if (remover) {
                                             System.out.println("Serviço removido com sucesso!");
+                                        } else {
+                                            System.out.println("Não é possivel remover o unico serviço cadastrado");
                                         }
                                     }
                                     break;
@@ -182,7 +189,6 @@ public class OrcamentoMenu {
 
                                 default:
                                     System.out.println("opçao invalida");
-
                             }
                             break;
 
@@ -229,23 +235,23 @@ public class OrcamentoMenu {
                                         break;
 
                                     case 2:
-                                        if (servicoEditar.medidas.size() <= 1) {
-                                            System.out.println("Não é possiver remover a unica medida cadastrada");
-                                        } else {
-                                            int numeroMedidaRemover;
-                                            int indiceMedidaRemover;
-                                            for (int i = 0; i < servicoEditar.medidas.size(); i++) {
-                                                System.out.println((i + 1) + " - " + "Medida: " + servicoEditar.medidas.get(i).descricao);
-                                            }
-                                            numeroMedidaRemover = scanner.nextInt();
-                                            scanner.nextLine();
-                                            if (numeroMedidaRemover > servicoEditar.medidas.size() || numeroMedidaRemover <= 0) {
-                                                System.out.println("numero invalido");
-                                            } else {
-                                                indiceMedidaRemover = numeroMedidaRemover - 1;
-                                                servicoEditar.medidas.remove(indiceMedidaRemover);
+                                        int numeroMedidaRemover;
 
+                                        for (int i = 0; i < servicoEditar.medidas.size(); i++) {
+                                            System.out.println((i + 1) + " - " + "Medida: " + servicoEditar.medidas.get(i).descricao);
+                                        }
+                                        numeroMedidaRemover = scanner.nextInt();
+                                        scanner.nextLine();
+                                        if (numeroMedidaRemover > servicoEditar.medidas.size() || numeroMedidaRemover <= 0) {
+                                            System.out.println("numero invalido");
+                                        } else {
+                                            int indiceMedidaRemover;
+                                            indiceMedidaRemover = numeroMedidaRemover - 1;
+                                            boolean remover = servicoService.removerMedida(servicoEditar, indiceMedidaRemover);
+                                            if (remover) {
                                                 System.out.println("Medida removida com sucesso!");
+                                            } else {
+                                                System.out.println("Não é possivel remover a unica medida cadastrada");
                                             }
                                         }
                                         break;
@@ -293,24 +299,26 @@ public class OrcamentoMenu {
                                     break;
 
                                 case 2:
-                                    if (orcamentoEditar.materials.size() <= 1) {
-                                        System.out.println("Nao é possivel remover o unico material do orçamento");
-                                    } else {
                                         int numeroMaterialRemover;
-                                        int indiceMaterialRemover;
+
                                         for (int i = 0; i < orcamentoEditar.materials.size(); i++) {
                                             System.out.println((i + 1) + " - " + "Material: " + orcamentoEditar.materials.get(i).material.nome);
                                         }
                                         numeroMaterialRemover = scanner.nextInt();
                                         scanner.nextLine();
+
                                         if (numeroMaterialRemover > orcamentoEditar.materials.size() || numeroMaterialRemover <= 0) {
                                             System.out.println("numero invalido");
                                         } else {
+                                            int indiceMaterialRemover;
                                             indiceMaterialRemover = numeroMaterialRemover - 1;
-                                            orcamentoEditar.materials.remove(indiceMaterialRemover);
-                                            System.out.println("Material removido com sucesso!");
+                                            boolean remover = orcamentoService.removerMaterial(orcamentoEditar, indiceMaterialRemover);
+                                            if (remover){
+                                                System.out.println("Material removido com sucesso!");
+                                            } else {
+                                                System.out.println("Não é possivel remover o unico material cadastrado!");
+                                            }
                                         }
-                                    }
                                     break;
 
                                 case 0:
@@ -321,7 +329,6 @@ public class OrcamentoMenu {
                                     System.out.println("opção inválida");
 
                             }
-
                             break;
 
                         case 4:

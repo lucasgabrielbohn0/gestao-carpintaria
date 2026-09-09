@@ -31,5 +31,20 @@ public class Orcamento {
         return valorTotal;
     }
 
+    public int quantidadeServico() {
+        return servicos.size();
+    }
+
+    public void removerServico(int indiceServico) {
+        servicos.remove(indiceServico);
+    }
+
+    public int quantidadeMaterial() {
+        return materials.size();
+    }
+
+    public void removerMaterial(int indiceMaterial){
+        materials.remove(indiceMaterial);
+    }
 
 }

@@ -2,27 +2,38 @@ package com.gestaocarpintaria.ui;
 
 import com.gestaocarpintaria.domain.Cliente;
 import com.gestaocarpintaria.repository.ClienteRepository;
+import com.gestaocarpintaria.service.ClienteService;
 
 import java.util.Scanner;
 
 public class ClienteMenu {
     private Scanner scanner;
     private ClienteRepository clienteRepository;
+    private ClienteService clienteService;
 
-    public ClienteMenu(Scanner scanner, ClienteRepository clienteRepository) {
+    public ClienteMenu(Scanner scanner, ClienteRepository clienteRepository, ClienteService clienteService) {
         this.scanner = scanner;
         this.clienteRepository = clienteRepository;
+        this.clienteService = clienteService;
     }
 
     public void cadastrarCliente() {
         System.out.println("Digite o seu Nome: ");
         String nome = scanner.nextLine();
-
-        System.out.println("Digite o seu Email: ");
-        String email = scanner.nextLine();
+        while (!clienteService.validarNome(nome)) {
+            System.out.println("Nome invalido! tente novamente");
+            nome = scanner.nextLine();
+        }
 
         System.out.println("Digite o seu Telefone: ");
         String numeroTelefone = scanner.nextLine();
+        while (!clienteService.validarTelefone(numeroTelefone)) {
+            System.out.println("Telefone invalido! tente novamente!");
+            numeroTelefone = scanner.nextLine();
+        }
+
+        System.out.println("Digite o seu Email: (opcional) ");
+        String email = scanner.nextLine();
 
         Cliente cliente = new Cliente(nome, email, numeroTelefone);
 
@@ -61,8 +72,13 @@ public class ClienteMenu {
             if ((numeroClienteRemover > clienteRepository.listarTodos().size()) || (numeroClienteRemover <= 0)) {
                 System.out.println("\nselecione um cliente valido");
             } else {
+                Cliente clienteRemover = clienteRepository.buscarPorIndice(indiceClienteRemover);
+                if (clienteService.clientePossuiOrcamento(clienteRemover)){
+                    System.out.println("Não é possiver remover clientes ligados a orçamentos");
+                    return;
+                }
                 clienteRepository.remover(indiceClienteRemover);
-                System.out.println("\nCliente Removido\n");
+                System.out.println("\nCliente removido com sucesso!\n");
             }
         }
     }
@@ -85,15 +101,27 @@ public class ClienteMenu {
 
             } else {
                 Cliente clienteEscolhidoEditar = clienteRepository.buscarPorIndice(indiceClienteEditar);
+                System.out.println("Digite o novo nome: ");
+                String novoNome = scanner.nextLine();
+                while (!clienteService.validarNome(novoNome)) {
+                    System.out.println("Nome invalido! tente novamente:");
+                    novoNome = scanner.nextLine();
+                }
+                clienteEscolhidoEditar.nome = novoNome;
 
-                System.out.println("Digite o Novo Nome: ");
-                clienteEscolhidoEditar.nome = scanner.nextLine();
+
+                System.out.println("Digite o Novo Telefone: ");
+                String novoNumeroTelefone = scanner.nextLine();
+                while (!clienteService.validarTelefone(novoNumeroTelefone)) {
+                    System.out.println("Numero invalido! tente novamente:");
+                    novoNumeroTelefone = scanner.nextLine();
+                }
+
+                clienteEscolhidoEditar.numeroTelefone = novoNumeroTelefone;
 
                 System.out.println("Digite o Novo Email: ");
                 clienteEscolhidoEditar.email = scanner.nextLine();
 
-                System.out.println("Digite o Novo Telefone: ");
-                clienteEscolhidoEditar.numeroTelefone = scanner.nextLine();
 
                 System.out.println("Cliente Editado Com Sucesso");
             }

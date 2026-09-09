@@ -12,4 +12,12 @@ public class Servico {
         this.descricao = descricao;
         this.medidas = new ArrayList<>();
     }
-}
+
+    public int quantidadeMedidas(){
+        return medidas.size();
+    }
+
+    public void removerMedida(int indiceMedida){
+        medidas.remove(indiceMedida);
+    }
+ }
