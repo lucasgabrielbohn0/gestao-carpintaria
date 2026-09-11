@@ -5,7 +5,7 @@ import com.gestaocarpintaria.domain.Orcamento;
 import com.gestaocarpintaria.repository.OrcamentoRepository;
 
 public class ClienteService {
-    OrcamentoRepository orcamentoRepository;
+    private OrcamentoRepository orcamentoRepository;
 
     public ClienteService(OrcamentoRepository orcamentoRepository) {
         this.orcamentoRepository = orcamentoRepository;

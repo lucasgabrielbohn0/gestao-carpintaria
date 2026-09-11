@@ -11,7 +11,6 @@ public class Orcamento {
     private String observacao;
     private String statusAtual;
     private LocalDate dataCriacao;
-    private double valorTotal;
 
     public Orcamento(Cliente cliente, String observacao) {
         this.cliente = cliente;
@@ -79,9 +78,7 @@ public class Orcamento {
         return dataCriacao;
     }
 
-    public int sizeServico(){
-        return servicos.size();
-    }
+
 
     public Servico buscarIndiceServico(int indice){
         return servicos.get(indice);
@@ -89,10 +86,6 @@ public class Orcamento {
 
     public void adicionarServico(Servico servico){
          servicos.add(servico);
-    }
-
-    public int sizeOrcamentoMaterial(){
-        return materials.size();
     }
 
     public OrcamentoMaterial buscarIndiceOrcamentoMaterial(int indice){

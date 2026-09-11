@@ -29,10 +29,6 @@ public class Servico {
         return descricao;
     }
 
-    public int sizeMedida(){
-        return medidas.size();
-    }
-
     public void adicionarMedida(Medida medida){
         medidas.add(medida);
     }

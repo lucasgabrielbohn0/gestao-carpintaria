@@ -43,7 +43,7 @@ public class OrcamentoMenu {
 
                 System.out.println("=======SERVIÇOS=======");
 
-                for (int i = 0; i < orcamentoEscolhido.sizeServico(); i++) {
+                for (int i = 0; i < orcamentoEscolhido.quantidadeServico(); i++) {
 
                     System.out.println("\n--- Serviço " + (i + 1) + " ---");
                     System.out.println("Nome: " + orcamentoEscolhido.buscarIndiceServico(i).getNome());
@@ -51,7 +51,7 @@ public class OrcamentoMenu {
 
                     System.out.println("Medidas:");
 
-                    for (int j = 0; j < orcamentoEscolhido.buscarIndiceServico(i).sizeMedida(); j++) {
+                    for (int j = 0; j < orcamentoEscolhido.buscarIndiceServico(i).quantidadeMedidas(); j++) {
                         System.out.println("- " +
                                 orcamentoEscolhido.buscarIndiceServico(i).buscarPorIndice(j).getDescricao() + ": " +
                                 orcamentoEscolhido.buscarIndiceServico(i).buscarPorIndice(j).getValor() + " " +
@@ -60,7 +60,7 @@ public class OrcamentoMenu {
                     }
                 }
                 System.out.println("\n===MATERIAIS===");
-                for (int i = 0; i < orcamentoEscolhido.sizeOrcamentoMaterial(); i++) {
+                for (int i = 0; i < orcamentoEscolhido.quantidadeMaterial(); i++) {
                     System.out.println("Material: " + orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getMaterial().getNome() + " " +
                             orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getQuantidade() + " " +
                             orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getMaterial().getUnidadeMedida() + " R$ " +
@@ -163,13 +163,13 @@ public class OrcamentoMenu {
                                 case 2:
                                     int numeroServicoRemover;
 
-                                    for (int i = 0; i < orcamentoEditar.sizeServico(); i++) {
+                                    for (int i = 0; i < orcamentoEditar.quantidadeServico(); i++) {
                                         System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.buscarIndiceServico(i).getNome());
                                     }
                                     numeroServicoRemover = scanner.nextInt();
                                     scanner.nextLine();
 
-                                    if (numeroServicoRemover > orcamentoEditar.sizeServico() || numeroServicoRemover <= 0) {
+                                    if (numeroServicoRemover > orcamentoEditar.quantidadeServico() || numeroServicoRemover <= 0) {
                                         System.out.println("Numero invalido");
                                     } else {
                                         int indiceServicoRemover;
@@ -197,13 +197,13 @@ public class OrcamentoMenu {
                             System.out.println("Escolha o serviço para editar as medidas");
                             int numeroServicoEditar;
                             int indiceServicoEditar;
-                            for (int i = 0; i < orcamentoEditar.sizeServico(); i++) {
+                            for (int i = 0; i < orcamentoEditar.quantidadeServico(); i++) {
                                 System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.buscarIndiceServico(i).getNome());
 
                             }
                             numeroServicoEditar = scanner.nextInt();
                             scanner.nextLine();
-                            if (numeroServicoEditar > orcamentoEditar.sizeServico() || numeroServicoEditar <= 0) {
+                            if (numeroServicoEditar > orcamentoEditar.quantidadeServico() || numeroServicoEditar <= 0) {
                                 System.out.println("numero invalido");
                             } else {
                                 indiceServicoEditar = numeroServicoEditar - 1;
@@ -237,12 +237,12 @@ public class OrcamentoMenu {
                                     case 2:
                                         int numeroMedidaRemover;
 
-                                        for (int i = 0; i < servicoEditar.sizeMedida(); i++) {
+                                        for (int i = 0; i < servicoEditar.quantidadeMedidas(); i++) {
                                             System.out.println((i + 1) + " - " + "Medida: " + servicoEditar.buscarPorIndice(i).getDescricao());
                                         }
                                         numeroMedidaRemover = scanner.nextInt();
                                         scanner.nextLine();
-                                        if (numeroMedidaRemover > servicoEditar.sizeMedida() || numeroMedidaRemover <= 0) {
+                                        if (numeroMedidaRemover > servicoEditar.quantidadeMedidas() || numeroMedidaRemover <= 0) {
                                             System.out.println("numero invalido");
                                         } else {
                                             int indiceMedidaRemover;
@@ -301,13 +301,13 @@ public class OrcamentoMenu {
                                 case 2:
                                     int numeroMaterialRemover;
 
-                                    for (int i = 0; i < orcamentoEditar.sizeOrcamentoMaterial(); i++) {
+                                    for (int i = 0; i < orcamentoEditar.quantidadeMaterial(); i++) {
                                         System.out.println((i + 1) + " - " + "Material: " + orcamentoEditar.buscarIndiceOrcamentoMaterial(i).getMaterial().getNome());
                                     }
                                     numeroMaterialRemover = scanner.nextInt();
                                     scanner.nextLine();
 
-                                    if (numeroMaterialRemover > orcamentoEditar.sizeOrcamentoMaterial() || numeroMaterialRemover <= 0) {
+                                    if (numeroMaterialRemover > orcamentoEditar.quantidadeMaterial() || numeroMaterialRemover <= 0) {
                                         System.out.println("numero invalido");
                                     } else {
                                         int indiceMaterialRemover;
