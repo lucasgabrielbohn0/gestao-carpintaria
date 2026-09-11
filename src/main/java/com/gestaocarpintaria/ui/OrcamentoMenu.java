@@ -25,56 +25,56 @@ public class OrcamentoMenu {
     }
 
     public void listarOrcamento() {
-        if (orcamentoRepository.listarTodos().isEmpty()) {
+        if (orcamentoRepository.estaVazio()) {
             System.out.println("ainda nao possuem orçamentos cadastrados");
         } else {
-            for (int i = 0; i < orcamentoRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).cliente.nome + " | " + orcamentoRepository.buscarPorIndice(i).observacao);
+            for (int i = 0; i < orcamentoRepository.sizeOrcamento(); i++) {
+                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).getCliente().getNome() + " | " + orcamentoRepository.buscarPorIndice(i).getObservacao());
             }
             int numeroOrcamentoEscolhido = scanner.nextInt();
             scanner.nextLine();
             int indiceOrcamentoEscolhido = numeroOrcamentoEscolhido - 1;
-            if (numeroOrcamentoEscolhido > orcamentoRepository.listarTodos().size() || numeroOrcamentoEscolhido <= 0) {
+            if (numeroOrcamentoEscolhido > orcamentoRepository.sizeOrcamento() || numeroOrcamentoEscolhido <= 0) {
                 System.out.println("Orçamento Invalido");
             } else {
                 Orcamento orcamentoEscolhido = orcamentoRepository.buscarPorIndice(indiceOrcamentoEscolhido);
-                System.out.println("Nome do cliente: " + orcamentoEscolhido.cliente.nome);
-                System.out.println("Observaçao do serviço: " + orcamentoEscolhido.observacao + "\n");
+                System.out.println("Nome do cliente: " + orcamentoEscolhido.getCliente().getNome());
+                System.out.println("Observaçao do serviço: " + orcamentoEscolhido.getObservacao() + "\n");
 
                 System.out.println("=======SERVIÇOS=======");
 
-                for (int i = 0; i < orcamentoEscolhido.servicos.size(); i++) {
+                for (int i = 0; i < orcamentoEscolhido.sizeServico(); i++) {
 
                     System.out.println("\n--- Serviço " + (i + 1) + " ---");
-                    System.out.println("Nome: " + orcamentoEscolhido.servicos.get(i).nome);
-                    System.out.println("Descrição: " + orcamentoEscolhido.servicos.get(i).descricao);
+                    System.out.println("Nome: " + orcamentoEscolhido.buscarIndiceServico(i).getNome());
+                    System.out.println("Descrição: " + orcamentoEscolhido.buscarIndiceServico(i).getDescricao());
 
                     System.out.println("Medidas:");
 
-                    for (int j = 0; j < orcamentoEscolhido.servicos.get(i).medidas.size(); j++) {
+                    for (int j = 0; j < orcamentoEscolhido.buscarIndiceServico(i).sizeMedida(); j++) {
                         System.out.println("- " +
-                                orcamentoEscolhido.servicos.get(i).medidas.get(j).descricao + ": " +
-                                orcamentoEscolhido.servicos.get(i).medidas.get(j).valor + " " +
-                                orcamentoEscolhido.servicos.get(i).medidas.get(j).unidadeMedida
+                                orcamentoEscolhido.buscarIndiceServico(i).buscarPorIndice(j).getDescricao() + ": " +
+                                orcamentoEscolhido.buscarIndiceServico(i).buscarPorIndice(j).getValor() + " " +
+                                orcamentoEscolhido.buscarIndiceServico(i).buscarPorIndice(j).getUnidadeMedida()
                         );
                     }
                 }
                 System.out.println("\n===MATERIAIS===");
-                for (int i = 0; i < orcamentoEscolhido.materials.size(); i++) {
-                    System.out.println("Material: " + orcamentoEscolhido.materials.get(i).material.nome + " " +
-                            orcamentoEscolhido.materials.get(i).quantidade + " " +
-                            orcamentoEscolhido.materials.get(i).material.unidadeMedida + " R$ " +
-                            orcamentoEscolhido.materials.get(i).precoUnitario);
+                for (int i = 0; i < orcamentoEscolhido.sizeOrcamentoMaterial(); i++) {
+                    System.out.println("Material: " + orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getMaterial().getNome() + " " +
+                            orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getQuantidade() + " " +
+                            orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getMaterial().getUnidadeMedida() + " R$ " +
+                            orcamentoEscolhido.buscarIndiceOrcamentoMaterial(i).getPrecoUnitario());
                 }
 
                 System.out.println("\n===STATUS ATUAL===");
-                System.out.println(orcamentoEscolhido.statusAtual);
+                System.out.println(orcamentoEscolhido.getStatusAtual());
 
                 System.out.println("\n===VALOR MÃO DE OBRA===");
-                System.out.println("O valor da mão de obra é: R$ " + orcamentoEscolhido.valorMaoDeObra);
+                System.out.println("O valor da mão de obra é: R$ " + orcamentoEscolhido.getValorMaoDeObra());
 
                 System.out.println("\n===DATA DE CRIAÇÃO===");
-                System.out.println("O orçamento foi criado em: " + orcamentoEscolhido.dataCriacao + "\n");
+                System.out.println("O orçamento foi criado em: " + orcamentoEscolhido.getDataCriacao() + "\n");
 
                 System.out.println("\n===VALOR TOTAL DO ORÇAMENTO===");
                 System.out.println("O valor total ficou: R$ " + orcamentoEscolhido.calculaValorTotal());
@@ -85,17 +85,17 @@ public class OrcamentoMenu {
     public void removerOrcamento() {
         int numeroOrcamentoRemover;
         int indiceOrcamentoRemover;
-        if (orcamentoRepository.listarTodos().isEmpty()) {
+        if (orcamentoRepository.estaVazio()) {
             System.out.println("Ainda nao possuem orçamentos cadastrados!");
         } else {
             System.out.println("Qual orçamento voce deseja remover?\n");
-            for (int i = 0; i < orcamentoRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).cliente.nome + " | " + orcamentoRepository.buscarPorIndice(i).observacao);
+            for (int i = 0; i < orcamentoRepository.sizeOrcamento(); i++) {
+                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).getCliente().getNome() + " | " + orcamentoRepository.buscarPorIndice(i).getObservacao());
             }
             numeroOrcamentoRemover = scanner.nextInt();
             scanner.nextLine();
             indiceOrcamentoRemover = numeroOrcamentoRemover - 1;
-            if (numeroOrcamentoRemover > orcamentoRepository.listarTodos().size() || numeroOrcamentoRemover <= 0) {
+            if (numeroOrcamentoRemover > orcamentoRepository.sizeOrcamento() || numeroOrcamentoRemover <= 0) {
                 System.out.println("digite um numero valido");
             } else {
                 orcamentoRepository.remover(indiceOrcamentoRemover);
@@ -107,17 +107,17 @@ public class OrcamentoMenu {
     public void editarOrcamento() {
         int numeroOrcamentoEditar;
         int indiceOrcamentoEditar;
-        if (orcamentoRepository.listarTodos().isEmpty()) {
+        if (orcamentoRepository.estaVazio()) {
             System.out.println("Ainda não possuem Orçamentos cadastrados!");
         } else {
             System.out.println("Qual orçamento voce deseja editar?\n");
-            for (int i = 0; i < orcamentoRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).cliente.nome + " | " + orcamentoRepository.buscarPorIndice(i).observacao);
+            for (int i = 0; i < orcamentoRepository.sizeOrcamento(); i++) {
+                System.out.println((i + 1) + " - " + "Cliente: " + orcamentoRepository.buscarPorIndice(i).getCliente().getNome() + " | " + orcamentoRepository.buscarPorIndice(i).getObservacao());
             }
             numeroOrcamentoEditar = scanner.nextInt();
             scanner.nextLine();
             indiceOrcamentoEditar = numeroOrcamentoEditar - 1;
-            if (numeroOrcamentoEditar > orcamentoRepository.listarTodos().size() || numeroOrcamentoEditar <= 0) {
+            if (numeroOrcamentoEditar > orcamentoRepository.sizeOrcamento() || numeroOrcamentoEditar <= 0) {
                 System.out.println("Numero invalido");
             } else {
                 Orcamento orcamentoEditar = orcamentoRepository.buscarPorIndice(indiceOrcamentoEditar);
@@ -155,7 +155,7 @@ public class OrcamentoMenu {
 
                                     Servico servico = new Servico(servicoNome, servicoDescricao);
 
-                                    orcamentoEditar.servicos.add(servico);
+                                    orcamentoEditar.adicionarServico(servico);
 
                                     System.out.println("serviço adicionado com sucesso!");
                                     break;
@@ -163,13 +163,13 @@ public class OrcamentoMenu {
                                 case 2:
                                     int numeroServicoRemover;
 
-                                    for (int i = 0; i < orcamentoEditar.servicos.size(); i++) {
-                                        System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.servicos.get(i).nome);
+                                    for (int i = 0; i < orcamentoEditar.sizeServico(); i++) {
+                                        System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.buscarIndiceServico(i).getNome());
                                     }
                                     numeroServicoRemover = scanner.nextInt();
                                     scanner.nextLine();
 
-                                    if (numeroServicoRemover > orcamentoEditar.servicos.size() || numeroServicoRemover <= 0) {
+                                    if (numeroServicoRemover > orcamentoEditar.sizeServico() || numeroServicoRemover <= 0) {
                                         System.out.println("Numero invalido");
                                     } else {
                                         int indiceServicoRemover;
@@ -197,17 +197,17 @@ public class OrcamentoMenu {
                             System.out.println("Escolha o serviço para editar as medidas");
                             int numeroServicoEditar;
                             int indiceServicoEditar;
-                            for (int i = 0; i < orcamentoEditar.servicos.size(); i++) {
-                                System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.servicos.get(i).nome);
+                            for (int i = 0; i < orcamentoEditar.sizeServico(); i++) {
+                                System.out.println((i + 1) + " - " + "Serviço: " + orcamentoEditar.buscarIndiceServico(i).getNome());
 
                             }
                             numeroServicoEditar = scanner.nextInt();
                             scanner.nextLine();
-                            if (numeroServicoEditar > orcamentoEditar.servicos.size() || numeroServicoEditar <= 0) {
+                            if (numeroServicoEditar > orcamentoEditar.sizeServico() || numeroServicoEditar <= 0) {
                                 System.out.println("numero invalido");
                             } else {
                                 indiceServicoEditar = numeroServicoEditar - 1;
-                                Servico servicoEditar = orcamentoEditar.servicos.get(indiceServicoEditar);
+                                Servico servicoEditar = orcamentoEditar.buscarIndiceServico(indiceServicoEditar);
 
                                 System.out.println("1 - Adicionar Medida");
                                 System.out.println("2 - Remover Medida");
@@ -229,7 +229,7 @@ public class OrcamentoMenu {
 
                                         Medida medida = new Medida(medidaDescricao, valor, unidadeMedida);
 
-                                        servicoEditar.medidas.add(medida);
+                                        servicoEditar.adicionarMedida(medida);
 
                                         System.out.println("Medida cadastrada com sucesso!");
                                         break;
@@ -237,12 +237,12 @@ public class OrcamentoMenu {
                                     case 2:
                                         int numeroMedidaRemover;
 
-                                        for (int i = 0; i < servicoEditar.medidas.size(); i++) {
-                                            System.out.println((i + 1) + " - " + "Medida: " + servicoEditar.medidas.get(i).descricao);
+                                        for (int i = 0; i < servicoEditar.sizeMedida(); i++) {
+                                            System.out.println((i + 1) + " - " + "Medida: " + servicoEditar.buscarPorIndice(i).getDescricao());
                                         }
                                         numeroMedidaRemover = scanner.nextInt();
                                         scanner.nextLine();
-                                        if (numeroMedidaRemover > servicoEditar.medidas.size() || numeroMedidaRemover <= 0) {
+                                        if (numeroMedidaRemover > servicoEditar.sizeMedida() || numeroMedidaRemover <= 0) {
                                             System.out.println("numero invalido");
                                         } else {
                                             int indiceMedidaRemover;
@@ -293,32 +293,32 @@ public class OrcamentoMenu {
 
                                     OrcamentoMaterial orcamentoMaterial = new OrcamentoMaterial(material, quantidadeMaterial, precoUnitarioMaterial);
 
-                                    orcamentoEditar.materials.add(orcamentoMaterial);
+                                    orcamentoEditar.adicionarOrcamentoMaterial(orcamentoMaterial);
 
                                     System.out.println("Material Adicionado com Sucesso!");
                                     break;
 
                                 case 2:
-                                        int numeroMaterialRemover;
+                                    int numeroMaterialRemover;
 
-                                        for (int i = 0; i < orcamentoEditar.materials.size(); i++) {
-                                            System.out.println((i + 1) + " - " + "Material: " + orcamentoEditar.materials.get(i).material.nome);
-                                        }
-                                        numeroMaterialRemover = scanner.nextInt();
-                                        scanner.nextLine();
+                                    for (int i = 0; i < orcamentoEditar.sizeOrcamentoMaterial(); i++) {
+                                        System.out.println((i + 1) + " - " + "Material: " + orcamentoEditar.buscarIndiceOrcamentoMaterial(i).getMaterial().getNome());
+                                    }
+                                    numeroMaterialRemover = scanner.nextInt();
+                                    scanner.nextLine();
 
-                                        if (numeroMaterialRemover > orcamentoEditar.materials.size() || numeroMaterialRemover <= 0) {
-                                            System.out.println("numero invalido");
+                                    if (numeroMaterialRemover > orcamentoEditar.sizeOrcamentoMaterial() || numeroMaterialRemover <= 0) {
+                                        System.out.println("numero invalido");
+                                    } else {
+                                        int indiceMaterialRemover;
+                                        indiceMaterialRemover = numeroMaterialRemover - 1;
+                                        boolean remover = orcamentoService.removerMaterial(orcamentoEditar, indiceMaterialRemover);
+                                        if (remover) {
+                                            System.out.println("Material removido com sucesso!");
                                         } else {
-                                            int indiceMaterialRemover;
-                                            indiceMaterialRemover = numeroMaterialRemover - 1;
-                                            boolean remover = orcamentoService.removerMaterial(orcamentoEditar, indiceMaterialRemover);
-                                            if (remover){
-                                                System.out.println("Material removido com sucesso!");
-                                            } else {
-                                                System.out.println("Não é possivel remover o unico material cadastrado!");
-                                            }
+                                            System.out.println("Não é possivel remover o unico material cadastrado!");
                                         }
+                                    }
                                     break;
 
                                 case 0:
@@ -335,7 +335,7 @@ public class OrcamentoMenu {
                             System.out.println("Digite a nova observação");
                             String novaObservacao = scanner.nextLine();
 
-                            orcamentoEditar.observacao = novaObservacao;
+                            orcamentoEditar.setObservacao(novaObservacao);
 
                             System.out.println("Observaçao atualizada com sucesso!");
                             break;
@@ -345,7 +345,7 @@ public class OrcamentoMenu {
                             double novoValorMaoDeObra = scanner.nextDouble();
                             scanner.nextLine();
 
-                            orcamentoEditar.valorMaoDeObra = novoValorMaoDeObra;
+                            orcamentoEditar.setValorMaoDeObra(novoValorMaoDeObra);
 
                             System.out.println("Valor da mão de obra atualizado com sucesso");
                             break;
@@ -354,7 +354,7 @@ public class OrcamentoMenu {
                             System.out.println("Digite o novo Status do orçamento");
                             String novoStatus = scanner.nextLine();
 
-                            orcamentoEditar.statusAtual = novoStatus;
+                            orcamentoEditar.setStatusAtual(novoStatus);
 
                             System.out.println("Novo Status atualizado com sucesso!");
                             break;
@@ -372,22 +372,22 @@ public class OrcamentoMenu {
     }
 
     public void cadastrarOrcamento() {
-        if (clienteRepository.listarTodos().isEmpty()) {
+        if (clienteRepository.estaVazio()) {
             System.out.println("ainda nao possui clientes cadastrados");
         } else {
 
             System.out.println("====ESCOLHA O CLIENTE DO ORÇAMENTO====\n");
 
-            for (int i = 0; i < clienteRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + clienteRepository.listarTodos().get(i).nome);
+            for (int i = 0; i < clienteRepository.sizeClientes(); i++) {
+                System.out.println((i + 1) + " - " + clienteRepository.buscarPorIndice(i).getNome());
             }
             int numeroClienteEscolhido = scanner.nextInt();
             scanner.nextLine();
-            if (numeroClienteEscolhido > clienteRepository.listarTodos().size() || numeroClienteEscolhido <= 0) {
+            if (numeroClienteEscolhido > clienteRepository.sizeClientes() || numeroClienteEscolhido <= 0) {
                 System.out.println("cliente invalido");
             } else {
                 Cliente clienteEscolhido = clienteRepository.buscarPorIndice(numeroClienteEscolhido - 1);
-                System.out.println(clienteEscolhido.nome);
+                System.out.println(clienteEscolhido.getNome());
 
                 System.out.println("\nObservaçao do orçamento:");
                 String observacaoOrcamento = scanner.nextLine();
@@ -403,7 +403,7 @@ public class OrcamentoMenu {
                 String servicoDescricao = scanner.nextLine();
 
                 Servico servico = new Servico(servicoNome, servicoDescricao);
-                orcamento.servicos.add(servico);
+                orcamento.adicionarServico(servico);
 
                 System.out.println("\nServiço cadastrado!\n");
 
@@ -424,7 +424,7 @@ public class OrcamentoMenu {
 
                     Medida medida = new Medida(medidaDescricao, valor, unidadeMedida);
 
-                    servico.medidas.add(medida);
+                    servico.adicionarMedida(medida);
 
                     System.out.println("Deseja adicionar mais alguma medida?");
                     System.out.println("1 - sim");
@@ -461,7 +461,7 @@ public class OrcamentoMenu {
 
                     OrcamentoMaterial orcamentoMaterial = new OrcamentoMaterial(material, quantidadeMaterial, precoUnitarioMaterial);
 
-                    orcamento.materials.add(orcamentoMaterial);
+                    orcamento.adicionarOrcamentoMaterial(orcamentoMaterial);
 
                     System.out.println("Deseja adicionar mais algum Material?");
                     System.out.println("1 - sim");
@@ -478,7 +478,7 @@ public class OrcamentoMenu {
                 System.out.println("\n===ADICIONE O VALOR DA MÃO DE OBRA===");
                 double valorMaoDeObra = scanner.nextDouble();
                 scanner.nextLine();
-                orcamento.valorMaoDeObra = valorMaoDeObra;
+                orcamento.setValorMaoDeObra(valorMaoDeObra);
 
                 orcamentoRepository.salvar(orcamento);
 

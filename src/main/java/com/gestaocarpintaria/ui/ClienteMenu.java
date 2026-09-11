@@ -43,14 +43,15 @@ public class ClienteMenu {
     }
 
     public void listarClientes() {
-        if (clienteRepository.listarTodos().isEmpty()) {
+        if (clienteRepository.estaVazio()) {
             System.out.println("Ainda nao possuem clientes cadastrados");
         } else {
             System.out.println("====Clientes Cadastrados====\n");
-            for (Cliente cliente1 : clienteRepository.listarTodos()) {
-                System.out.println("\nNome: " + cliente1.nome);
-                System.out.println("Email: " + cliente1.email);
-                System.out.println("Telefone: " + cliente1.numeroTelefone);
+
+            for (int i = 0; i < clienteRepository.sizeClientes(); i++){
+                System.out.println("\nNome: " + clienteRepository.buscarPorIndice(i).getNome());
+                System.out.println("Email: " + clienteRepository.buscarPorIndice(i).getEmail());
+                System.out.println("Telefone: " + clienteRepository.buscarPorIndice(i).getNumeroTelefone());
             }
         }
     }
@@ -58,18 +59,18 @@ public class ClienteMenu {
     public void removerCliente() {
         int numeroClienteRemover;
         int indiceClienteRemover;
-        if (clienteRepository.listarTodos().isEmpty()) {
+        if (clienteRepository.estaVazio()) {
             System.out.println("Ainda nao possuem clientes cadastrados");
         } else {
             System.out.println("Qual Cliente Voce Deseja Remover?");
-            for (int i = 0; i < clienteRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + clienteRepository.listarTodos().get(i).nome);
+            for (int i = 0; i < clienteRepository.sizeClientes(); i++) {
+                System.out.println((i + 1) + " - " + clienteRepository.buscarPorIndice(i).getNome());
             }
 
             numeroClienteRemover = scanner.nextInt();
             scanner.nextLine();
             indiceClienteRemover = numeroClienteRemover - 1;
-            if ((numeroClienteRemover > clienteRepository.listarTodos().size()) || (numeroClienteRemover <= 0)) {
+            if ((numeroClienteRemover > clienteRepository.sizeClientes()) || (numeroClienteRemover <= 0)) {
                 System.out.println("\nselecione um cliente valido");
             } else {
                 Cliente clienteRemover = clienteRepository.buscarPorIndice(indiceClienteRemover);
@@ -86,17 +87,17 @@ public class ClienteMenu {
     public void editarCliente() {
         int numeroClienteEditar;
         int indiceClienteEditar;
-        if (clienteRepository.listarTodos().isEmpty()) {
+        if (clienteRepository.estaVazio()) {
             System.out.println("Ainda nao possuem clientes cadastrados");
         } else {
             System.out.println("Qual Cliente Voce Deseja Editar?");
-            for (int i = 0; i < clienteRepository.listarTodos().size(); i++) {
-                System.out.println((i + 1) + " - " + clienteRepository.listarTodos().get(i).nome);
+            for (int i = 0; i < clienteRepository.sizeClientes(); i++) {
+                System.out.println((i + 1) + " - " + clienteRepository.buscarPorIndice(i).getNome());
             }
             numeroClienteEditar = scanner.nextInt();
             scanner.nextLine();
             indiceClienteEditar = numeroClienteEditar - 1;
-            if ((numeroClienteEditar > clienteRepository.listarTodos().size()) || (numeroClienteEditar <= 0)) {
+            if ((numeroClienteEditar > clienteRepository.sizeClientes()) || (numeroClienteEditar <= 0)) {
                 System.out.println("\nselecione um cliente valido");
 
             } else {
@@ -107,7 +108,7 @@ public class ClienteMenu {
                     System.out.println("Nome invalido! tente novamente:");
                     novoNome = scanner.nextLine();
                 }
-                clienteEscolhidoEditar.nome = novoNome;
+                clienteEscolhidoEditar.alterarNome(novoNome);
 
 
                 System.out.println("Digite o Novo Telefone: ");
@@ -117,10 +118,11 @@ public class ClienteMenu {
                     novoNumeroTelefone = scanner.nextLine();
                 }
 
-                clienteEscolhidoEditar.numeroTelefone = novoNumeroTelefone;
+                clienteEscolhidoEditar.alterarTelefone(novoNumeroTelefone);
 
                 System.out.println("Digite o Novo Email: ");
-                clienteEscolhidoEditar.email = scanner.nextLine();
+                String novoEmail = scanner.nextLine();
+                clienteEscolhidoEditar.setEmail(novoEmail);
 
 
                 System.out.println("Cliente Editado Com Sucesso");

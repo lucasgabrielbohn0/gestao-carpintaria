@@ -27,12 +27,14 @@ public class ClienteService {
     }
 
     public boolean clientePossuiOrcamento(Cliente cliente) {
-        orcamentoRepository.listarTodos();
-        for (Orcamento orcamento : orcamentoRepository.listarTodos()) {
-            if (orcamento.cliente == cliente) {
+        for (int i = 0; i < orcamentoRepository.sizeOrcamento(); i++) {
+            Orcamento orcamento = orcamentoRepository.buscarPorIndice(i);
+            if (orcamento.getCliente() == cliente) {
                 return true;
             }
         }
         return false;
     }
+
 }
+

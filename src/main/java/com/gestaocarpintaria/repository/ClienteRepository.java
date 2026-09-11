@@ -19,7 +19,11 @@ public class ClienteRepository {
         return clientes.get(indice);
     }
 
-    public ArrayList<Cliente> listarTodos() {
-        return clientes;
+    public boolean estaVazio(){
+        return clientes.isEmpty();
+    }
+
+    public int sizeClientes(){
+        return clientes.size();
     }
 }
