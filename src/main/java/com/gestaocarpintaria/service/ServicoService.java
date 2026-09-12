@@ -11,4 +11,11 @@ public class ServicoService {
         servico.removerMedida(indiceMedida);
         return true;
     }
+
+    public boolean validarTamanhoMedida(double tamanhoMedida){
+        if (tamanhoMedida <= 0){
+            return false;
+        }
+        return true;
+    }
 }

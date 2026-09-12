@@ -1,5 +1,6 @@
 package com.gestaocarpintaria.domain;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -7,26 +8,26 @@ public class Orcamento {
     private Cliente cliente;
     private ArrayList<Servico> servicos;
     private ArrayList<OrcamentoMaterial> materials;
-    private double valorMaoDeObra;
+    private BigDecimal valorMaoDeObra;
     private String observacao;
-    private String statusAtual;
+    private StatusOrcamento statusAtual;
     private LocalDate dataCriacao;
 
     public Orcamento(Cliente cliente, String observacao) {
         this.cliente = cliente;
         this.observacao = observacao;
         this.dataCriacao = LocalDate.now();
-        this.statusAtual = "Rascunho";
+        this.statusAtual = StatusOrcamento.RASCUNHO;
         this.servicos = new ArrayList<>();
         this.materials = new ArrayList<>();
     }
 
-    public Double calculaValorTotal() {
-        double valorTotalMateriais = 0;
+    public BigDecimal calculaValorTotal() {
+        BigDecimal valorTotalMateriais = BigDecimal.ZERO;
         for (int i = 0; i < materials.size(); i++) {
-            valorTotalMateriais += materials.get(i).getQuantidade() * materials.get(i).getPrecoUnitario();
+            valorTotalMateriais = valorTotalMateriais.add(materials.get(i).calcularSubtotal());
         }
-        double valorTotal = valorTotalMateriais + valorMaoDeObra;
+        BigDecimal valorTotal = valorTotalMateriais.add(valorMaoDeObra);
         return valorTotal;
     }
 
@@ -50,11 +51,11 @@ public class Orcamento {
         return cliente;
     }
 
-    public double getValorMaoDeObra() {
+    public BigDecimal getValorMaoDeObra() {
         return valorMaoDeObra;
     }
 
-    public void setValorMaoDeObra(Double valorMaoDeObra) {
+    public void setValorMaoDeObra(BigDecimal valorMaoDeObra) {
         this.valorMaoDeObra = valorMaoDeObra;
     }
 
@@ -66,36 +67,33 @@ public class Orcamento {
         this.observacao = observacao;
     }
 
-    public String getStatusAtual() {
+    public StatusOrcamento getStatusAtual() {
         return statusAtual;
     }
 
-    public void setStatusAtual(String statusAtual) {
-        this.statusAtual = statusAtual;
+    public void alterarStatus(StatusOrcamento novoStatus) {
+        this.statusAtual = novoStatus;
     }
 
     public LocalDate getDataCriacao() {
         return dataCriacao;
     }
 
-
-
-    public Servico buscarIndiceServico(int indice){
+    public Servico buscarIndiceServico(int indice) {
         return servicos.get(indice);
     }
 
-    public void adicionarServico(Servico servico){
-         servicos.add(servico);
+    public void adicionarServico(Servico servico) {
+        servicos.add(servico);
     }
 
-    public OrcamentoMaterial buscarIndiceOrcamentoMaterial(int indice){
+    public OrcamentoMaterial buscarIndiceOrcamentoMaterial(int indice) {
         return materials.get(indice);
     }
 
-    public void adicionarOrcamentoMaterial(OrcamentoMaterial orcamentoMaterial){
+    public void adicionarOrcamentoMaterial(OrcamentoMaterial orcamentoMaterial) {
         materials.add(orcamentoMaterial);
     }
-
 
 
 }

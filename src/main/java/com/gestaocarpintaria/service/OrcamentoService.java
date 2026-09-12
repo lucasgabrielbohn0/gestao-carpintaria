@@ -2,6 +2,8 @@ package com.gestaocarpintaria.service;
 
 import com.gestaocarpintaria.domain.Orcamento;
 
+import java.math.BigDecimal;
+
 public class OrcamentoService {
     public boolean removerServico(Orcamento orcamento, int indiceServico) {
         if (orcamento.quantidadeServico() <= 1) {
@@ -19,4 +21,27 @@ public class OrcamentoService {
         return true;
 
     }
+
+    public boolean validarMaoDeObra(BigDecimal valorMaoDeObra){
+        if(valorMaoDeObra.compareTo(BigDecimal.ZERO) < 0){
+            return false;
+        }
+        return true;
+    }
+
+    public boolean validarQuantidadeMaterial(BigDecimal quantidadeMaterial){
+        if (quantidadeMaterial.compareTo(BigDecimal.ZERO) <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean validarPrecoUnitario(BigDecimal precoUnitario ){
+        if (precoUnitario.compareTo(BigDecimal.ZERO) < 0){
+            return false;
+        }
+        return true;
+    }
+
+
 }

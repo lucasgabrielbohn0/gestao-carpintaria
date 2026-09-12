@@ -6,6 +6,7 @@ import com.gestaocarpintaria.repository.OrcamentoRepository;
 import com.gestaocarpintaria.service.OrcamentoService;
 import com.gestaocarpintaria.service.ServicoService;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class OrcamentoMenu {
@@ -155,6 +156,8 @@ public class OrcamentoMenu {
 
                                     Servico servico = new Servico(servicoNome, servicoDescricao);
 
+                                    cadastrarMedida(servico);
+
                                     orcamentoEditar.adicionarServico(servico);
 
                                     System.out.println("serviço adicionado com sucesso!");
@@ -221,8 +224,8 @@ public class OrcamentoMenu {
                                         String medidaDescricao = scanner.nextLine();
 
                                         System.out.println("Digite o tamanho da medida");
-                                        double valor = scanner.nextDouble();
-                                        scanner.nextLine();
+                                        double valor = lerTamanhoMedida();
+
 
                                         System.out.println("Adicione a unidade de medida");
                                         String unidadeMedida = scanner.nextLine();
@@ -284,12 +287,12 @@ public class OrcamentoMenu {
                                     Material material = new Material(nomeMaterial, unidadeMedidaMaterial);
 
                                     System.out.println("Digite a quantidade deste material:");
-                                    double quantidadeMaterial = scanner.nextDouble();
-                                    scanner.nextLine();
+                                    BigDecimal quantidadeMaterial = lerQuantidadeMaterial();
+
 
                                     System.out.println("Digite o preço unitario deste material:");
-                                    double precoUnitarioMaterial = scanner.nextDouble();
-                                    scanner.nextLine();
+                                    BigDecimal precoUnitarioMaterial = lerPrecoUnitario();
+
 
                                     OrcamentoMaterial orcamentoMaterial = new OrcamentoMaterial(material, quantidadeMaterial, precoUnitarioMaterial);
 
@@ -342,8 +345,7 @@ public class OrcamentoMenu {
 
                         case 5:
                             System.out.println("Digite o novo valor da mão de obra");
-                            double novoValorMaoDeObra = scanner.nextDouble();
-                            scanner.nextLine();
+                            BigDecimal novoValorMaoDeObra = lerValorMaoDeObra();
 
                             orcamentoEditar.setValorMaoDeObra(novoValorMaoDeObra);
 
@@ -351,10 +353,52 @@ public class OrcamentoMenu {
                             break;
 
                         case 6:
-                            System.out.println("Digite o novo Status do orçamento");
-                            String novoStatus = scanner.nextLine();
+                            System.out.println("Selecione o novo Status do orçamento");
+                            System.out.println("1 - Rascunho");
+                            System.out.println("2 - Enviado");
+                            System.out.println("3 - Aprovado");
+                            System.out.println("4 - Rejeitado");
+                            System.out.println("5 - Concluido");
+                            System.out.println("0 - Voltar");
+                            int opcaoStatus = scanner.nextInt();
+                            scanner.nextLine();
 
-                            orcamentoEditar.setStatusAtual(novoStatus);
+                            switch (opcaoStatus) {
+
+                                case 1:
+                                    orcamentoEditar.alterarStatus(StatusOrcamento.RASCUNHO);
+                                    System.out.println("Status alterado com sucesso!");
+                                    break;
+
+                                case 2:
+                                    orcamentoEditar.alterarStatus(StatusOrcamento.ENVIADO);
+                                    System.out.println("Status alterado com sucesso");
+                                    break;
+
+                                case 3:
+                                    orcamentoEditar.alterarStatus(StatusOrcamento.APROVADO);
+                                    System.out.println("Status alterado com sucesso");
+                                    break;
+
+                                case 4:
+                                    orcamentoEditar.alterarStatus(StatusOrcamento.REJEITADO);
+                                    System.out.println("Status alterado com sucesso");
+                                    break;
+
+                                case 5:
+                                    orcamentoEditar.alterarStatus(StatusOrcamento.CONCLUIDO);
+                                    System.out.println("Status alterado com sucesso");
+                                    break;
+
+                                case 0:
+
+                                    System.out.println("voltando...");
+                                    break;
+
+                                default:
+                                    System.out.println("opçao invalida.");
+
+                            }
 
                             System.out.println("Novo Status atualizado com sucesso!");
                             break;
@@ -409,35 +453,7 @@ public class OrcamentoMenu {
 
                 System.out.println("===ADICIONE AS MEDIDAS===\n");
 
-                int infoMedida;
-
-                do {
-                    System.out.println("Adicione a descriçao da medida");
-                    String medidaDescricao = scanner.nextLine();
-
-                    System.out.println("Digite o tamanho da medida");
-                    double valor = scanner.nextDouble();
-                    scanner.nextLine();
-
-                    System.out.println("Adicione a unidade de medida");
-                    String unidadeMedida = scanner.nextLine();
-
-                    Medida medida = new Medida(medidaDescricao, valor, unidadeMedida);
-
-                    servico.adicionarMedida(medida);
-
-                    System.out.println("Deseja adicionar mais alguma medida?");
-                    System.out.println("1 - sim");
-                    System.out.println("2 - não");
-                    infoMedida = scanner.nextInt();
-                    scanner.nextLine();
-                    while (infoMedida < 1 || infoMedida > 2) {
-                        System.out.println("numero invalido! digite novamente: ");
-                        infoMedida = scanner.nextInt();
-                        scanner.nextLine();
-                    }
-                } while (infoMedida == 1);
-
+                cadastrarMedida(servico);
 
                 System.out.println("\n===ADICIONE OS MATERIAIS===\n");
 
@@ -452,12 +468,12 @@ public class OrcamentoMenu {
                     Material material = new Material(nomeMaterial, unidadeMedidaMaterial);
 
                     System.out.println("Digite a quantidade deste material:");
-                    double quantidadeMaterial = scanner.nextDouble();
-                    scanner.nextLine();
+                    BigDecimal quantidadeMaterial = lerQuantidadeMaterial();
+
 
                     System.out.println("Digite o preço unitario deste material:");
-                    double precoUnitarioMaterial = scanner.nextDouble();
-                    scanner.nextLine();
+                    BigDecimal precoUnitarioMaterial = lerPrecoUnitario();
+
 
                     OrcamentoMaterial orcamentoMaterial = new OrcamentoMaterial(material, quantidadeMaterial, precoUnitarioMaterial);
 
@@ -476,8 +492,7 @@ public class OrcamentoMenu {
                 } while (infoMaterial == 1);
 
                 System.out.println("\n===ADICIONE O VALOR DA MÃO DE OBRA===");
-                double valorMaoDeObra = scanner.nextDouble();
-                scanner.nextLine();
+                BigDecimal valorMaoDeObra = lerValorMaoDeObra();
                 orcamento.setValorMaoDeObra(valorMaoDeObra);
 
                 orcamentoRepository.salvar(orcamento);
@@ -486,4 +501,80 @@ public class OrcamentoMenu {
             }
         }
     }
+0
+
+    private void cadastrarMedida(Servico servico) {
+        int infoMedida;
+
+        do {
+            System.out.println("Adicione a descriçao da medida");
+            String medidaDescricao = scanner.nextLine();
+
+            System.out.println("Digite o tamanho da medida");
+            double valor = lerTamanhoMedida();
+
+            System.out.println("Adicione a unidade de medida");
+            String unidadeMedida = scanner.nextLine();
+
+            Medida medida = new Medida(medidaDescricao, valor, unidadeMedida);
+
+            servico.adicionarMedida(medida);
+
+            System.out.println("Deseja adicionar mais alguma medida?");
+            System.out.println("1 - sim");
+            System.out.println("2 - não");
+            infoMedida = scanner.nextInt();
+            scanner.nextLine();
+            while (infoMedida < 1 || infoMedida > 2) {
+                System.out.println("numero invalido! digite novamente: ");
+                infoMedida = scanner.nextInt();
+                scanner.nextLine();
+            }
+        } while (infoMedida == 1);
+    }
+
+    private BigDecimal lerValorMaoDeObra() {
+        BigDecimal valorMaoDeObra = scanner.nextBigDecimal();
+        scanner.nextLine();
+        while (!orcamentoService.validarMaoDeObra(valorMaoDeObra)) {
+            System.out.println("O valor da mão de obra não pode ser negativo. Tente novamente");
+            valorMaoDeObra = scanner.nextBigDecimal();
+            scanner.nextLine();
+        }
+        return valorMaoDeObra;
+    }
+
+    private BigDecimal lerQuantidadeMaterial() {
+        BigDecimal quantidadeMaterial = scanner.nextBigDecimal();
+        scanner.nextLine();
+        while (!orcamentoService.validarQuantidadeMaterial(quantidadeMaterial)) {
+            System.out.println("Quantidade de material invalida! Tente novamente: ");
+            quantidadeMaterial = scanner.nextBigDecimal();
+            scanner.nextLine();
+        }
+        return quantidadeMaterial;
+    }
+
+    private BigDecimal lerPrecoUnitario() {
+        BigDecimal precoUnitario = scanner.nextBigDecimal();
+        scanner.nextLine();
+        while (!orcamentoService.validarPrecoUnitario(precoUnitario)) {
+            System.out.println("O preço unitario não pode ser negativo! Tente novamente:  ");
+            precoUnitario = scanner.nextBigDecimal();
+            scanner.nextLine();
+        }
+        return precoUnitario;
+    }
+
+    private double lerTamanhoMedida() {
+        double tamanhoMedida = scanner.nextDouble();
+        scanner.nextLine();
+        while (!servicoService.validarTamanhoMedida(tamanhoMedida)) {
+            System.out.println("Valor da medida invalido! Tente novamente: ");
+            tamanhoMedida = scanner.nextDouble();
+            scanner.nextLine();
+        }
+        return tamanhoMedida;
+    }
+
 }
