@@ -4,6 +4,8 @@ import com.gestaocarpintaria.domain.Cliente;
 import com.gestaocarpintaria.repository.ClienteRepository;
 import com.gestaocarpintaria.service.ClienteService;
 
+import java.sql.SQLException;
+import java.util.List;
 import java.util.Scanner;
 
 public class ClienteMenu {
@@ -35,98 +37,138 @@ public class ClienteMenu {
         System.out.println("Digite o seu Email: (opcional) ");
         String email = scanner.nextLine();
 
-        Cliente cliente = new Cliente(nome, email, numeroTelefone);
+        Cliente cliente = new Cliente(nome, numeroTelefone, email);
 
-        clienteRepository.salvar(cliente);
-
-        System.out.println("Cliente Cadastrado com Sucesso! ");
+        try {
+            clienteRepository.Cadastrar(cliente);
+            System.out.println("Cliente Cadastrado com Sucesso! ");
+        } catch (SQLException erro) {
+            System.out.println("erro na operação: " + erro.getMessage());
+        }
     }
 
     public void listarClientes() {
-        if (clienteRepository.estaVazio()) {
-            System.out.println("Ainda nao possuem clientes cadastrados");
-        } else {
-            System.out.println("====Clientes Cadastrados====\n");
 
-            for (int i = 0; i < clienteRepository.sizeClientes(); i++){
-                System.out.println("\nNome: " + clienteRepository.buscarPorIndice(i).getNome());
-                System.out.println("Email: " + clienteRepository.buscarPorIndice(i).getEmail());
-                System.out.println("Telefone: " + clienteRepository.buscarPorIndice(i).getNumeroTelefone());
+        try {
+            List<Cliente> clientes = clienteRepository.findAll();
+
+            if (clientes.isEmpty()) {
+                System.out.println("não possuem clientes cadastrados!");
+            } else {
+                System.out.println("====Clientes Cadastrados====\n");
+                for (int i = 0; i < clientes.size(); i++) {
+                    System.out.println("id: " + clientes.get(i).getId());
+                    System.out.println("nome: " + clientes.get(i).getNome());
+                    System.out.println("numero de telefone: " + clientes.get(i).getNumeroTelefone());
+                    System.out.println("email: " + clientes.get(i).getEmail() + "\n" + "");
+                }
             }
+        } catch (SQLException erro) {
+            System.out.println("erro na operação: " + erro.getMessage());
         }
     }
 
     public void removerCliente() {
-        int numeroClienteRemover;
-        int indiceClienteRemover;
-        if (clienteRepository.estaVazio()) {
-            System.out.println("Ainda nao possuem clientes cadastrados");
-        } else {
-            System.out.println("Qual Cliente Voce Deseja Remover?");
-            for (int i = 0; i < clienteRepository.sizeClientes(); i++) {
-                System.out.println((i + 1) + " - " + clienteRepository.buscarPorIndice(i).getNome());
+
+        try {
+            List<Cliente> clientes = clienteRepository.findAll();
+            if (clientes.isEmpty()) {
+                System.out.println("Ainda nao possuem clientes cadastrados!");
+            } else {
+                System.out.println("Clientes cadastrados: ");
+                for (int i = 0; i < clientes.size(); i++) {
+                    System.out.println("ID: " + clientes.get(i).getId() + " | " +
+                            "Nome: " + clientes.get(i).getNome());
+                }
+                System.out.println("Digite o ID do cliente que deseja remover: ");
+                long idClienteRemover = scanner.nextLong();
+                scanner.nextLine();
+
+                Cliente clienteRemover = null;
+                for (int i = 0; i < clientes.size(); i++) {
+                    if (clientes.get(i).getId() == idClienteRemover) {
+                        clienteRemover = clientes.get(i);
+                        break;
+                    }
+                }
+                if (clienteRemover == null) {
+                    System.out.println("cliente não encontrado");
+                } else {
+                    if (clienteService.clientePossuiOrcamento(clienteRemover)) {
+                        System.out.println("não é possivel remover clientes ligados a orçamentos!");
+                    } else {
+                        int linhasExcluidas = clienteRepository.remover(clienteRemover.getId());
+                        if (linhasExcluidas == 1) {
+                            System.out.println("Cliente removido com sucesso! ");
+                        } else {
+                            System.out.println("Nenhum cliente foi removido! ");
+                        }
+                    }
+                }
             }
 
-            numeroClienteRemover = scanner.nextInt();
-            scanner.nextLine();
-            indiceClienteRemover = numeroClienteRemover - 1;
-            if ((numeroClienteRemover > clienteRepository.sizeClientes()) || (numeroClienteRemover <= 0)) {
-                System.out.println("\nselecione um cliente valido");
-            } else {
-                Cliente clienteRemover = clienteRepository.buscarPorIndice(indiceClienteRemover);
-                if (clienteService.clientePossuiOrcamento(clienteRemover)){
-                    System.out.println("Não é possiver remover clientes ligados a orçamentos");
-                    return;
-                }
-                clienteRepository.remover(indiceClienteRemover);
-                System.out.println("\nCliente removido com sucesso!\n");
-            }
+        } catch (SQLException erro) {
+            System.out.println("erro na operação " + erro.getMessage());
         }
     }
 
     public void editarCliente() {
-        int numeroClienteEditar;
-        int indiceClienteEditar;
-        if (clienteRepository.estaVazio()) {
-            System.out.println("Ainda nao possuem clientes cadastrados");
-        } else {
-            System.out.println("Qual Cliente Voce Deseja Editar?");
-            for (int i = 0; i < clienteRepository.sizeClientes(); i++) {
-                System.out.println((i + 1) + " - " + clienteRepository.buscarPorIndice(i).getNome());
-            }
-            numeroClienteEditar = scanner.nextInt();
-            scanner.nextLine();
-            indiceClienteEditar = numeroClienteEditar - 1;
-            if ((numeroClienteEditar > clienteRepository.sizeClientes()) || (numeroClienteEditar <= 0)) {
-                System.out.println("\nselecione um cliente valido");
 
+        try {
+            List<Cliente> clientes = clienteRepository.findAll();
+
+            if (clientes.isEmpty()) {
+                System.out.println("Ainda nao possuem clientes cadastrados");
             } else {
-                Cliente clienteEscolhidoEditar = clienteRepository.buscarPorIndice(indiceClienteEditar);
-                System.out.println("Digite o novo nome: ");
-                String novoNome = scanner.nextLine();
-                while (!clienteService.validarNome(novoNome)) {
-                    System.out.println("Nome invalido! tente novamente:");
-                    novoNome = scanner.nextLine();
+                System.out.println("Qual Cliente Voce Deseja Editar?");
+                for (int i = 0; i < clientes.size(); i++) {
+                    System.out.println("ID: " + clientes.get(i).getId() + " | " +
+                            "Nome: " + clientes.get(i).getNome());
                 }
-                clienteEscolhidoEditar.alterarNome(novoNome);
+                System.out.println("Digite o ID do cliente que deseja editar: ");
+                long idClienteEditar = scanner.nextLong();
+                scanner.nextLine();
 
-
-                System.out.println("Digite o Novo Telefone: ");
-                String novoNumeroTelefone = scanner.nextLine();
-                while (!clienteService.validarTelefone(novoNumeroTelefone)) {
-                    System.out.println("Numero invalido! tente novamente:");
-                    novoNumeroTelefone = scanner.nextLine();
+                Cliente clienteEditar = null;
+                for (int i = 0; i < clientes.size(); i++) {
+                    if (clientes.get(i).getId() == idClienteEditar) {
+                        clienteEditar = clientes.get(i);
+                        break;
+                    }
                 }
+                if (clienteEditar == null) {
+                    System.out.println("Cliente não encontrado! ");
+                } else {
+                    System.out.println("Digite o novo nome: ");
+                    String novoNome = scanner.nextLine();
+                    while (!clienteService.validarNome(novoNome)) {
+                        System.out.println("Nome invalido! tente novamente:");
+                        novoNome = scanner.nextLine();
+                    }
 
-                clienteEscolhidoEditar.alterarTelefone(novoNumeroTelefone);
+                    System.out.println("Digite o Novo Telefone: ");
+                    String novoNumeroTelefone = scanner.nextLine();
+                    while (!clienteService.validarTelefone(novoNumeroTelefone)) {
+                        System.out.println("Numero invalido! tente novamente:");
+                        novoNumeroTelefone = scanner.nextLine();
+                    }
 
-                System.out.println("Digite o Novo Email: ");
-                String novoEmail = scanner.nextLine();
-                clienteEscolhidoEditar.setEmail(novoEmail);
+                    System.out.println("Digite o Novo Email: ");
+                    String novoEmail = scanner.nextLine();
 
-
-                System.out.println("Cliente Editado Com Sucesso");
+                    int linhasEditadas = clienteRepository.editar(novoNome, novoNumeroTelefone, novoEmail, clienteEditar.getId());
+                    if (linhasEditadas == 1) {
+                        System.out.println("Cliente editado com sucesso! ");
+                    } else {
+                        System.out.println("Nenhum cliente foi atualizado");
+                    }
+                }
             }
+
+        } catch (SQLException erro) {
+            System.out.println("erro na operação: " + erro.getMessage());
+        } catch (Exception e) {
+            System.out.println("erro na operação: " + e.getMessage());
         }
     }
 }

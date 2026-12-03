@@ -5,10 +5,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Orcamento {
+    private long id;
     private Cliente cliente;
     private ArrayList<Servico> servicos;
-    private ArrayList<OrcamentoMaterial> materials;
-    private BigDecimal valorMaoDeObra;
+    private ArrayList<OrcamentoMaterial> materiais;
+    private BigDecimal valorMaoDeObra = BigDecimal.ZERO;
     private String observacao;
     private StatusOrcamento statusAtual;
     private LocalDate dataCriacao;
@@ -19,13 +20,21 @@ public class Orcamento {
         this.dataCriacao = LocalDate.now();
         this.statusAtual = StatusOrcamento.RASCUNHO;
         this.servicos = new ArrayList<>();
-        this.materials = new ArrayList<>();
+        this.materiais = new ArrayList<>();
+    }
+
+    public Orcamento(long id, Cliente cliente, String observacao, BigDecimal valorMaoDeObra, StatusOrcamento statusAtual, LocalDate dataCriacao) {
+        this(cliente, observacao);
+        this.id = id;
+        this.valorMaoDeObra = valorMaoDeObra;
+        this.statusAtual = statusAtual;
+        this.dataCriacao = dataCriacao;
     }
 
     public BigDecimal calculaValorTotal() {
         BigDecimal valorTotalMateriais = BigDecimal.ZERO;
-        for (int i = 0; i < materials.size(); i++) {
-            valorTotalMateriais = valorTotalMateriais.add(materials.get(i).calcularSubtotal());
+        for (int i = 0; i < materiais.size(); i++) {
+            valorTotalMateriais = valorTotalMateriais.add(materiais.get(i).calcularSubtotal());
         }
         BigDecimal valorTotal = valorTotalMateriais.add(valorMaoDeObra);
         return valorTotal;
@@ -40,11 +49,11 @@ public class Orcamento {
     }
 
     public int quantidadeMaterial() {
-        return materials.size();
+        return materiais.size();
     }
 
     public void removerMaterial(int indiceMaterial) {
-        materials.remove(indiceMaterial);
+        materiais.remove(indiceMaterial);
     }
 
     public Cliente getCliente() {
@@ -88,12 +97,26 @@ public class Orcamento {
     }
 
     public OrcamentoMaterial buscarIndiceOrcamentoMaterial(int indice) {
-        return materials.get(indice);
+        return materiais.get(indice);
     }
 
     public void adicionarOrcamentoMaterial(OrcamentoMaterial orcamentoMaterial) {
-        materials.add(orcamentoMaterial);
+        materiais.add(orcamentoMaterial);
     }
 
+    public long getId() {
+        return id;
+    }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public ArrayList<Servico> getServicos() {
+        return servicos;
+    }
+
+    public ArrayList<OrcamentoMaterial> getMateriais() {
+        return materiais;
+    }
 }
