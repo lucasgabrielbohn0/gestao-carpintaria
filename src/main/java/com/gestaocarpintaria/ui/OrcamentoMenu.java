@@ -39,9 +39,9 @@ public class OrcamentoMenu {
             } else {
                 System.out.println("====ESCOLHA O CLIENTE DO ORÇAMENTO====\n");
 
-                for (int i = 0; i < clientes.size(); i++) {
-                    System.out.println("ID: " + clientes.get(i).getId() + " | " +
-                            "Nome: " + clientes.get(i).getNome());
+                for (Cliente cliente : clientes) {
+                    System.out.println("ID: " + cliente.getId() + " | " +
+                            "Nome: " + cliente.getNome());
                 }
 
                 System.out.println("Digite o ID do cliente do orçamento: ");

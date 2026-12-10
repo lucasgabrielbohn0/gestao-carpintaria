@@ -56,11 +56,11 @@ public class ClienteMenu {
                 System.out.println("não possuem clientes cadastrados!");
             } else {
                 System.out.println("====Clientes Cadastrados====\n");
-                for (int i = 0; i < clientes.size(); i++) {
-                    System.out.println("id: " + clientes.get(i).getId());
-                    System.out.println("nome: " + clientes.get(i).getNome());
-                    System.out.println("numero de telefone: " + clientes.get(i).getNumeroTelefone());
-                    System.out.println("email: " + clientes.get(i).getEmail() + "\n" + "");
+                for (Cliente cliente : clientes) {
+                    System.out.println("id: " + cliente.getId());
+                    System.out.println("nome: " + cliente.getNome());
+                    System.out.println("numero de telefone: " + cliente.getNumeroTelefone());
+                    System.out.println("email: " + cliente.getEmail() + "\n" + "");
                 }
             }
         } catch (SQLException erro) {
@@ -76,9 +76,9 @@ public class ClienteMenu {
                 System.out.println("Ainda nao possuem clientes cadastrados!");
             } else {
                 System.out.println("Clientes cadastrados: ");
-                for (int i = 0; i < clientes.size(); i++) {
-                    System.out.println("ID: " + clientes.get(i).getId() + " | " +
-                            "Nome: " + clientes.get(i).getNome());
+                for (Cliente cliente : clientes) {
+                    System.out.println("ID: " + cliente.getId() + " | " +
+                            "Nome: " + cliente.getNome());
                 }
                 System.out.println("Digite o ID do cliente que deseja remover: ");
                 long idClienteRemover = scanner.nextLong();
@@ -121,9 +121,9 @@ public class ClienteMenu {
                 System.out.println("Ainda nao possuem clientes cadastrados");
             } else {
                 System.out.println("Qual Cliente Voce Deseja Editar?");
-                for (int i = 0; i < clientes.size(); i++) {
-                    System.out.println("ID: " + clientes.get(i).getId() + " | " +
-                            "Nome: " + clientes.get(i).getNome());
+                for (Cliente cliente : clientes) {
+                    System.out.println("ID: " + cliente.getId() + " | " +
+                            "Nome: " + cliente.getNome());
                 }
                 System.out.println("Digite o ID do cliente que deseja editar: ");
                 long idClienteEditar = scanner.nextLong();
